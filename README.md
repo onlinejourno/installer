@@ -39,14 +39,14 @@ Only Tare is installable today. Every other product in the table below is commer
 | Galley | Hosted service | Proprietary | [galley.onlinejourno.com](https://galley.onlinejourno.com) | private |
 | Frontmatter | Hosted service | Proprietary | [frontmatter.onlinejourno.com](https://frontmatter.onlinejourno.com) | private |
 | Dispatch | Hosted service | Proprietary | [dispatch.onlinejourno.com](https://dispatch.onlinejourno.com) | private |
-| Bureau | Hosted service | Proprietary | [bureau.onlinejourno.com](https://bureau.onlinejourno.com) | private |
-| Watches | Request access | Proprietary | [watches.onlinejourno.com](https://watches.onlinejourno.com) | private |
-| Loupe | Request access | Proprietary | [loupe.onlinejourno.com](https://loupe.onlinejourno.com) | private |
-| Pulse | Request access | Proprietary | [onlinejourno.com/in](https://onlinejourno.com/in) | private |
+| Bureau | Retired (October 2026) | Proprietary | — | private |
+| Watches | Free to read | Proprietary | [onlinejourno.com/watches](https://onlinejourno.com/watches/) | private |
+| Loupe | Hosted service | Proprietary | [loupe.onlinejourno.com](https://loupe.onlinejourno.com) | private |
+| Pulse | Free to read | Proprietary | [onlinejourno.com/pulse](https://onlinejourno.com/pulse/) | private |
 | Tare | Installable | MIT | [tools.onlinejourno.com/tare](https://tools.onlinejourno.com/tare) | public |
 | Forage | Not yet installable | MIT | [tools.onlinejourno.com/forage](https://tools.onlinejourno.com/forage) | public |
 
-**Note:** Forage is MIT and its repository is public, but the wizard still points at the old private `tools` repository, so it does not install yet. Tare is the only product the wizard can complete today.
+**Note:** Forage is MIT and its repository is public, and the wizard fetches it from there, but Forage has no `docker-compose.yml` yet, so the install cannot finish. Tare is the only product the wizard can complete today.
 
 ## Where your data lives
 
