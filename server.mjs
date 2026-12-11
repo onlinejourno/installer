@@ -135,9 +135,6 @@ const PRODUCTS = {
     liveUrl: "https://tools.onlinejourno.com/forage",
     description: "Crawl-budget and crawler-attention reporter (MIT).",
     licence: "MIT",
-    // Forage has no docker-compose.yml yet, so an install cannot finish.
-    // Listed, not selectable, until it ships one.
-    comingSoon: true,
     composeFile: "docker-compose.yml",
     envDefaults: {
       WEB_PORT: "8080",
@@ -282,7 +279,7 @@ async function runUninstall(job, manifest) {
   try {
     job.status = "stopping";
     log(`Stopping ${manifest.product} containers…`);
-    await runCommand("docker", ["compose", "down", "--volumes"], {
+    await compose(["down", "--volumes"], {
       cwd: manifest.projectRoot,
       onLine: (line) => log(line.trimEnd()),
     }).catch((err) => log(`Warning: ${err.message}`));
@@ -333,18 +330,31 @@ async function commandExists(cmd) {
   }
 }
 
-async function dockerComposeVersion() {
+// Docker Compose comes either as the `docker compose` plugin or as the older
+// stand-alone `docker-compose` program. Find which one this machine has, so the
+// readiness check and the install run the same command.
+async function findCompose() {
   try {
     const out = await runCommand("docker", ["compose", "version"], { collect: true, timeout: 10_000 });
-    return out.stdout.trim();
+    return { cmd: "docker", pre: ["compose"], version: out.stdout.trim() };
   } catch {
     try {
       const out = await runCommand("docker-compose", ["--version"], { collect: true, timeout: 10_000 });
-      return out.stdout.trim();
+      return { cmd: "docker-compose", pre: [], version: out.stdout.trim() };
     } catch {
       return null;
     }
   }
+}
+
+async function dockerComposeVersion() {
+  return (await findCompose())?.version ?? null;
+}
+
+async function compose(args, options) {
+  const found = await findCompose();
+  if (!found) throw new Error("Docker Compose was not found. Install Docker Desktop, or the docker-compose program.");
+  return runCommand(found.cmd, [...found.pre, ...args], options);
 }
 
 function runCommand(cmd, args, options = {}) {
@@ -581,7 +591,7 @@ async function runInstall(job, product, inputs) {
 
     job.status = "building";
     log("Building and starting services (this may take a few minutes)…");
-    await runCommand("docker", ["compose", "up", "--build", "-d"], {
+    await compose(["up", "--build", "-d"], {
       cwd: projectRoot,
       onLine: (line) => log(line.trimEnd()),
     });
@@ -601,7 +611,7 @@ async function runInstall(job, product, inputs) {
     if (product.bootstrap) {
       job.status = "bootstrapping";
       log("Creating your newsroom and admin account…");
-      await runCommand("docker", ["compose", "run", "--rm", "-e", `ADMIN_EMAIL=${inputs.adminEmail}`, "-e", `ADMIN_PASSWORD=${inputs.adminPassword}`, "-e", `OUTLET_NAME=${inputs.outletName}`, "-e", `OUTLET_SLUG=${inputs.outletSlug || "self"}`, product.bootstrap.service, ...product.bootstrap.command], {
+      await compose(["run", "--rm", "-e", `ADMIN_EMAIL=${inputs.adminEmail}`, "-e", `ADMIN_PASSWORD=${inputs.adminPassword}`, "-e", `OUTLET_NAME=${inputs.outletName}`, "-e", `OUTLET_SLUG=${inputs.outletSlug || "self"}`, product.bootstrap.service, ...product.bootstrap.command], {
         cwd: projectRoot,
         onLine: (line) => log(line.trimEnd()),
       });

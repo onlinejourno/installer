@@ -29,7 +29,7 @@ A downloadable, WordPress-style installer for running OnlineJourno's open-source
 
 ## Products
 
-Only Tare is installable today. Every other product in the table below is commercial software with a private repository: the wizard cannot fetch it, and self-hosting is not offered for it. Those products are reached as hosted services at the URLs given, or by arrangement — [onlinejourno.com/contact](https://onlinejourno.com/contact/).
+Only Tare and Forage are installable today. Every other product in the table below is commercial software with a private repository: the wizard cannot fetch it, and self-hosting is not offered for it. Those products are reached as hosted services at the URLs given, or by arrangement — [onlinejourno.com/contact](https://onlinejourno.com/contact/).
 
 | Product | Status | Licence | Live URL | Repo |
 |---|---|---|---|---|
@@ -44,9 +44,9 @@ Only Tare is installable today. Every other product in the table below is commer
 | Loupe | Hosted service | Proprietary | [loupe.onlinejourno.com](https://loupe.onlinejourno.com) | private |
 | Pulse | Free to read | Proprietary | [onlinejourno.com/pulse](https://onlinejourno.com/pulse/) | private |
 | Tare | Installable | MIT | [tools.onlinejourno.com/tare](https://tools.onlinejourno.com/tare) | public |
-| Forage | Not yet installable | MIT | [tools.onlinejourno.com/forage](https://tools.onlinejourno.com/forage) | public |
+| Forage | Installable | MIT | [tools.onlinejourno.com/forage](https://tools.onlinejourno.com/forage) | public |
 
-**Note:** Forage is MIT and its repository is public, and the wizard fetches it from there, but Forage has no `docker-compose.yml` yet, so the install cannot finish. Tare is the only product the wizard can complete today.
+**Note:** Tare and Forage are MIT and their repositories are public; they are the two products the wizard can install today.
 
 ## Where your data lives
 
