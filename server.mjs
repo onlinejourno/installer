@@ -135,6 +135,9 @@ const PRODUCTS = {
     liveUrl: "https://tools.onlinejourno.com/forage",
     description: "Crawl-budget and crawler-attention reporter (MIT).",
     licence: "MIT",
+    // Forage has no docker-compose.yml yet, so an install cannot finish.
+    // Listed, not selectable, until it ships one.
+    comingSoon: true,
     composeFile: "docker-compose.yml",
     envDefaults: {
       WEB_PORT: "8080",

@@ -34,7 +34,7 @@ Only Tare is installable today. Every other product in the table below is commer
 | Product | Status | Licence | Live URL | Repo |
 |---|---|---|---|---|
 | OnlineJourno Newsroom | Hosted service | Proprietary | [app.onlinejourno.com](https://app.onlinejourno.com) | private |
-| The Audit | Consulting only | Proprietary | — | private |
+| The Audit | Hosted service, bought online | Proprietary | [the-audit.onlinejourno.com](https://the-audit.onlinejourno.com/audit) | private |
 | Daybook | Hosted service | Proprietary | [daybook.onlinejourno.com](https://daybook.onlinejourno.com) | private |
 | Galley | Hosted service | Proprietary | [galley.onlinejourno.com](https://galley.onlinejourno.com) | private |
 | Frontmatter | Hosted service | Proprietary | [frontmatter.onlinejourno.com](https://frontmatter.onlinejourno.com) | private |
